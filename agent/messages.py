@@ -21,7 +21,7 @@ TEXT = {
                    "क्या आप कल घर पर रहेंगे, या दूसरा समय चाहिए?"),
     "ask_problem": ("So, what is the {appliance} doing wrong?", "आपके {appliance} में क्या समस्या है?"),
     "ask_landmark": ("Got it. What landmark should the technician look for near your home?", "आपके पते के पास कोई लैंडमार्क बताइए।"),
-    "ask_slot": ("For tomorrow I have {slots}. Which one works?", "कल कौन सा समय ठीक रहेगा: {slots}?"),
+    "ask_slot": ("For tomorrow I have {slots}. What works for you?", "कल कौन सा समय ठीक रहेगा: {slots}?"),
     "slot_full": ("Ah, {slot} is already full.", "माफ़ कीजिए, {slot} का समय भर चुका है।"),
     "not_home": ("Good that you told me. I have taken off the confirmation.", "कोई बात नहीं, मैंने कन्फर्मेशन हटा दिया है।"),
     "done": ("All set. The technician will see you tomorrow, {slot}. Have a good day!", "धन्यवाद। आपकी विज़िट कल {slot} तय है।"),

@@ -42,7 +42,7 @@ No GROQ_API_KEY: using the keyword backup
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 3
   Agent:    No problem, let us find a better time.
-  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM, 4 to 6 PM. Which one works?
+  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM, 4 to 6 PM. What works for you?
   Customer: 4 to 6 PM please
   Agent:    So, what is the washing machine doing wrong?
   Customer: It makes a loud noise
@@ -58,7 +58,7 @@ No GROQ_API_KEY: using the keyword backup
   Agent:    So, what is the water purifier doing wrong?
   Customer: Actually, I will not be home
   Agent:    Good that you told me. I have taken off the confirmation.
-  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM. Which one works?
+  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM. What works for you?
   Customer: Next Monday is better
   Agent:    Let me get a person to sort this out. Our team will contact you.
   >> HUMAN: Wants a different day: Next Monday is better
@@ -94,7 +94,7 @@ No GROQ_API_KEY: using the keyword backup
   Agent:    Hi Vikram, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 4 to 6 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: Come sometime after lunch, maybe
-  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM, 4 to 6 PM. Which one works?
+  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM, 4 to 6 PM. What works for you?
   Customer: 2 to 4
   Agent:    So, what is the washing machine doing wrong?
   Customer: Drum is not spinning, near Shiv temple
