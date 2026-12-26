@@ -1,125 +1,139 @@
 No GROQ_API_KEY: using the keyword backup
 
 --- Call to Asha Verma (visit 1, washing machine, 09-11) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Asha, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 9 to 11 AM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
-  Agent:    Thank you, your visit is confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just tell me.
-  Agent:    What is the problem with your washing machine?
+  Agent:    Lovely, you are confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just say so.
+  Agent:    So, what is the washing machine doing wrong?
   Customer: मशीन का पानी नहीं निकल रहा, सिटी मॉल के पास
   Agent:    धन्यवाद। आपकी विज़िट कल सुबह 9 से 11 तय है।
 
 --- Call to Rohit Nair (visit 2, refrigerator, 09-11) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Rohit, this is Tara, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 9 to 11 AM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 2
-  Agent:    Your visit is cancelled. Thank you for telling us.
+  Agent:    Done, your visit is cancelled. Thanks for telling us, someone else can use that slot.
 
 --- Call to Meena Iyer (visit 3, microwave, 09-11) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Meena, this is Tara, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 9 to 11 AM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: (silence)
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: (silence)
   >> HUMAN: No answer after 2 attempts
 
 --- Call to Imran Khan (visit 4, air conditioner, 11-13) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Imran, this is Tara, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 7
-  Agent:    Sorry, that is not a valid choice.
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hmm, that key does nothing here. Let us try once more.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
-  Agent:    Thank you, your visit is confirmed for tomorrow, 11 AM to 1 PM. If another slot suits you better, just tell me.
-  Agent:    What is the problem with your air conditioner?
+  Agent:    Lovely, you are confirmed for tomorrow, 11 AM to 1 PM. If another slot suits you better, just say so.
+  Agent:    So, what is the air conditioner doing wrong?
   Customer: It is not cooling
-  Agent:    What is a landmark near your address?
+  Agent:    Got it. What landmark should the technician look for near your home?
   Customer: Opposite Anna Nagar metro station
-  Agent:    Thank you. Your visit is set for tomorrow, 11 AM to 1 PM.
+  Agent:    All set. The technician will see you tomorrow, 11 AM to 1 PM. Have a good day!
 
 --- Call to Kavya Reddy (visit 5, washing machine, 11-13) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Kavya, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 3
-  Agent:    Sure, let us find a new time.
-  Agent:    Which slot suits you tomorrow: 9 to 11 AM, 2 to 4 PM, 4 to 6 PM?
+  Agent:    No problem, let us find a better time.
+  Agent:    For tomorrow I have 9 to 11 AM, 2 to 4 PM, 4 to 6 PM. Which one works?
   Customer: 4 to 6 PM please
-  Agent:    What is the problem with your washing machine?
+  Agent:    So, what is the washing machine doing wrong?
   Customer: It makes a loud noise
-  Agent:    What is a landmark near your address?
+  Agent:    Got it. What landmark should the technician look for near your home?
   Customer: Near the bus stand
-  Agent:    Thank you. Your visit is set for tomorrow, 4 to 6 PM.
+  Agent:    All set. The technician will see you tomorrow, 4 to 6 PM. Have a good day!
 
 --- Call to Suresh Patil (visit 6, water purifier, 11-13) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Suresh, this is Tara, the automated assistant at your repair service. Your water purifier visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
-  Agent:    Thank you, your visit is confirmed for tomorrow, 11 AM to 1 PM. If another slot suits you better, just tell me.
-  Agent:    What is the problem with your water purifier?
+  Agent:    Lovely, you are confirmed for tomorrow, 11 AM to 1 PM. If another slot suits you better, just say so.
+  Agent:    So, what is the water purifier doing wrong?
   Customer: Actually, I will not be home
-  Agent:    No problem, I have removed the confirmation.
-  Agent:    Which slot suits you tomorrow: 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM?
+  Agent:    Good that you told me. I have taken off the confirmation.
+  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM. Which one works?
   Customer: Next Monday is better
-  Agent:    Our team will contact you to settle this.
+  Agent:    Let me get a person to sort this out. Our team will contact you.
   >> HUMAN: Wants a different day: Next Monday is better
 
 --- Call to Neelam Gupta (visit 7, refrigerator, 14-16) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Neelam, this is Tara, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 2 to 4 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
-  Agent:    Thank you, your visit is confirmed for tomorrow, 2 to 4 PM. If another slot suits you better, just tell me.
-  Agent:    What is the problem with your refrigerator?
+  Agent:    Lovely, you are confirmed for tomorrow, 2 to 4 PM. If another slot suits you better, just say so.
+  Agent:    So, what is the refrigerator doing wrong?
   Customer: There is a burning smell from the fridge
-  Agent:    Please stop using the appliance and switch it off at the mains if it is safe to do so. I am passing this to our team right now.
+  Agent:    Please stop using it now, and switch it off at the mains if that is safe. I am passing this to our team right away.
   >> HUMAN: URGENT safety risk: There is a burning smell from the fridge
 
 --- Call to John Mathew (visit 8, air conditioner, 14-16) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi John, this is Tara, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 2 to 4 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
-  Agent:    Thank you, your visit is confirmed for tomorrow, 2 to 4 PM. If another slot suits you better, just tell me.
-  Agent:    What is the problem with your air conditioner?
+  Agent:    Lovely, you are confirmed for tomorrow, 2 to 4 PM. If another slot suits you better, just say so.
+  Agent:    So, what is the air conditioner doing wrong?
   Customer: How much will the repair cost?
-  Agent:    I do not have that information. A team member will call you back with the answer.
+  Agent:    I do not know that one, and I do not want to guess. A team member will call you back with the answer.
   >> HUMAN: Question not in FAQ: How much will the repair cost?
 
 --- Call to Farah Sheikh (visit 9, microwave, 16-18) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Farah, this is Tara, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 4 to 6 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: Do not call me again
   Agent:    Understood. We will not call you again.
   >> HUMAN: Asked not to be called again. Do not phone; settle the visit another way
 
 --- Call to Vikram Singh (visit 10, washing machine, 16-18) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Vikram, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 4 to 6 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: Come sometime after lunch, maybe
-  Agent:    Which slot suits you tomorrow: 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM?
+  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM. Which one works?
   Customer: 2 to 4
-  Agent:    What is the problem with your washing machine?
+  Agent:    So, what is the washing machine doing wrong?
   Customer: Drum is not spinning, near Shiv temple
-  Agent:    Thank you. Your visit is set for tomorrow, 2 to 4 PM.
+  Agent:    All set. The technician will see you tomorrow, 2 to 4 PM. Have a good day!
 
 --- Call to Pooja Das (visit 11, refrigerator, 16-18) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Pooja, this is Tara, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 4 to 6 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
-  Agent:    Thank you, your visit is confirmed for tomorrow, 4 to 6 PM. If another slot suits you better, just tell me.
-  Agent:    What is the problem with your refrigerator?
+  Agent:    Lovely, you are confirmed for tomorrow, 4 to 6 PM. If another slot suits you better, just say so.
+  Agent:    So, what is the refrigerator doing wrong?
   Customer: Fridge is not cooling
-  Agent:    What is a landmark near your address?
+  Agent:    Got it. What landmark should the technician look for near your home?
   Customer: Behind City Hospital
-  Agent:    Thank you. Your visit is set for tomorrow, 4 to 6 PM.
+  Agent:    All set. The technician will see you tomorrow, 4 to 6 PM. Have a good day!
 
 --- Call to Lata Joshi (visit 12, washing machine, 09-11) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Lata, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 9 to 11 AM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
-  Agent:    Thank you, your visit is confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just tell me.
-  Agent:    What is the problem with your washing machine?
+  Agent:    Lovely, you are confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just say so.
+  Agent:    So, what is the washing machine doing wrong?
   Customer: What is the visit charge?
   Agent:    The visit and inspection charge is Rs 299. It is waived if you go ahead with the repair.
-  Agent:    What is the problem with your washing machine?
+  Agent:    So, what is the washing machine doing wrong?
   Customer: Machine se pani leak ho raha hai, SBI bank ke paas
   Agent:    धन्यवाद। आपकी विज़िट कल सुबह 9 से 11 तय है।
 
 --- Call to Deepak Rao (visit 13, microwave, 11-13) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Deepak, this is Tara, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 2
-  Agent:    Your visit is cancelled. Thank you for telling us.
+  Agent:    Done, your visit is cancelled. Thanks for telling us, someone else can use that slot.
 
 --- Call to Arjun Menon (visit 14, air conditioner, 11-13) ---
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Hi Arjun, this is Tara, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: (silence)
-  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: (silence)
   >> HUMAN: No answer after 2 attempts
 

@@ -1,14 +1,18 @@
 {
   "_id": {
-    "$oid": "6b2fdd3141470375259b6014"
+    "$oid": "6b2fe449a3ee81ac4253a50a"
   },
-  "run_id": "eedc5372-4428-40e2-ba2e-f1eb6ffaa3aa",
+  "run_id": "45676556-bae6-4faf-a912-c78448a98442",
   "visit_id": 1,
   "customer": "Asha Verma",
   "transcript": [
     {
       "speaker": "agent",
-      "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।"
+      "text": "Hi Asha, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 9 to 11 AM."
+    },
+    {
+      "speaker": "agent",
+      "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
     },
     {
       "speaker": "customer",
@@ -16,11 +20,11 @@
     },
     {
       "speaker": "agent",
-      "text": "Thank you, your visit is confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just tell me."
+      "text": "Lovely, you are confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just say so."
     },
     {
       "speaker": "agent",
-      "text": "What is the problem with your washing machine?"
+      "text": "So, what is the washing machine doing wrong?"
     },
     {
       "speaker": "customer",
@@ -42,6 +46,6 @@
   "needs_human": false,
   "human_reason": null,
   "ended_at": {
-    "$date": "2026-12-26T15:28:49.371Z"
+    "$date": "2026-12-26T15:59:05.660Z"
   }
 }

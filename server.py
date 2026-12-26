@@ -8,13 +8,14 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from agent import db, llm
 from agent.graph import run
 from agent.phone import Phone, ScriptedPhone
 
-SILENCE_SECONDS = 60
+SILENCE_SECONDS = 90  # includes the time the browser needs to speak
 
 
 class WebPhone(Phone):
@@ -25,12 +26,15 @@ class WebPhone(Phone):
         self.lines, self.replies = [], queue.Queue()
         self.waiting = False
         self.done = False
+        self.hung_up = False
 
     def say(self, text):
         super().say(text)
         self.lines.append({"speaker": "agent", "text": text})
 
     def get_reply(self):
+        if self.hung_up:
+            return None
         self.waiting = True
         try:
             reply = self.replies.get(timeout=SILENCE_SECONDS)
@@ -81,6 +85,9 @@ def page():
     return FileResponse(db.ROOT / "web/index.html")
 
 
+app.mount("/static", StaticFiles(directory=db.ROOT / "web"), name="static")
+
+
 @app.get("/healthz")
 def health():
     return {"ok": True}
@@ -123,6 +130,16 @@ def reply(body: Reply):
         raise HTTPException(409, "The agent is not waiting for a reply.")
     phone.waiting = False
     phone.replies.put((body.text or "").strip() or None)
+    return {"ok": True}
+
+
+@app.post("/api/hangup")
+def hang_up():
+    """The customer puts the phone down. The agent hears silence from here on."""
+    phone.hung_up = True
+    if phone.waiting:
+        phone.waiting = False
+        phone.replies.put(None)
     return {"ok": True}
 
 

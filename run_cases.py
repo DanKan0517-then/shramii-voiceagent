@@ -31,6 +31,8 @@ CASES = [
     ("7. Asks the repair cost", 8, ["1", "How much will the repair cost?"], "confirmed", "14-16", "not in FAQ"),
     ("7b. Asks something with no match in the FAQ", 8, ["1", "Bhaiya discount milega?"], "confirmed", "14-16", "not in FAQ"),
     ("8. Do not call me again", 9, ["Do not call me again"], "unconfirmed", "16-18", "Do not phone"),
+    ("Extra: asks for Hindi, then answers by voice without punctuation", 1,
+     ["Hindi please", "haan", "paani nahi nikal raha", "City Mall"], "confirmed", "09-11", None),
 ]
 
 

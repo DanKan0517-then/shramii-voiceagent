@@ -1,6 +1,8 @@
 # Voice AI agent for repair visits
 
-Calls customers about tomorrow's repair visit, collects the details in Hindi or English, and builds the technician schedule. Calls are simulated as text. All data is mock data.
+Tara, an automated voice agent, calls customers about tomorrow's repair visit, collects the details by voice, and builds the technician schedule. She speaks English and switches to Hindi when the customer asks for it or speaks it. All data is mock data and no real phone is called.
+
+**Live demo:** https://shramii-voiceagent.onrender.com (use Chrome or Edge and allow the microphone; the free server takes about a minute to wake up)
 
 ![Flow](docs/flow.png)
 
@@ -34,7 +36,9 @@ python main.py trace-fail    # one failing run for LangSmith (wrong model name, 
 
 ## Web demo
 
-`uvicorn server:app --port 8000`, then open http://localhost:8000. You play the customer in the browser.
+`uvicorn server:app --port 8000`, then open http://localhost:8000 in Chrome or Edge. Press Call, listen, and talk back. You can also use the keypad or type.
+
+The browser is the phone line. It speaks the agent's lines (`speechSynthesis`) and turns the customer's voice into text (`SpeechRecognition`), so the graph only ever sees text. This is free and needs no extra key. In Chrome, the audio is sent to Google to be turned into text. Hindi speech needs a Hindi voice on the device; without one the words are shown on screen.
 
 To host it, `render.yaml` creates one free Render service from the `Dockerfile`. The container runs the app, PostgreSQL and MongoDB together, because all data is mock and is seeded again on each start. A real system would use managed databases through `POSTGRES_URL` and `MONGO_URL`. Everyone who opens the page shares the same data, one call at a time.
 
@@ -100,7 +104,7 @@ A saved document is in `results/sample_mongo_document.json`.
 ```text
 main.py                     commands
 run_cases.py                test cases
-server.py, web/index.html   web demo
+server.py, web/             voice demo in the browser
 Dockerfile, render.yaml     hosting
 agent/graph.py              the graph and all agents
 agent/llm.py                Groq, prompts, JSON format
@@ -116,7 +120,8 @@ results/                    test results and sample output
 
 ## Limits
 
-- Text only. A Twilio or Exotel class with `say()` and `listen()` can replace the one in `phone.py`.
+- The voice call runs in the browser, not on a phone network. A Twilio or Exotel class with `say()` and `listen()` can replace the one in `phone.py`.
+- Speech recognition works in Chrome, Edge and Safari. In other browsers the customer types or uses the keypad.
 - Slots are for tomorrow only.
 - FAQ search uses TF-IDF, which is fine for 9 entries. A bigger FAQ needs an embedding model.
 - The keyword backup is rough. It misses unusual wording that the LLM would understand.

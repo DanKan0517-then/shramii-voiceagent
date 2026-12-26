@@ -14,7 +14,7 @@ from uuid import uuid4
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph import END, START, StateGraph
 
-from . import db, llm, rag
+from . import db, llm, rag, rules
 from .messages import slot_name, text
 
 MAX_TRIES = 2   # menu attempts for no answer / wrong key
@@ -65,15 +65,18 @@ def next_call(state: State, config: RunnableConfig):
 def calling_agent(state: State, config: RunnableConfig):
     """Play the menu, read the key, save every response."""
     phone, visit = get_phone(config), state["visit"]
+    phone.say(text("greeting", customer=visit["name"].split()[0], appliance=visit["appliance"],
+                   slot=slot_name(visit["slot"])))
     for attempt in range(1, MAX_TRIES + 1):
-        phone.say(text("menu") + " / " + text("menu", "hi"))
+        phone.say(text("menu"))
         reply = phone.listen()
+        key = rules.spoken_key(reply)  # saying "one" counts as pressing 1
 
         if reply is None:
             meaning = "no_answer"
-        elif reply in KEYS:
-            meaning = KEYS[reply]
-        elif reply.isdigit() or reply in "*#":
+        elif key in KEYS:
+            meaning = KEYS[key]
+        elif key.isdigit() or key in ("*", "#"):
             meaning = "wrong_key"
         else:
             meaning = "speech"
@@ -139,8 +142,15 @@ def detail_agent(state: State, config: RunnableConfig):
                 else "Customer went silent before giving all details"
             return hand_over(reason, release_slot=state["not_home"])
 
+    # English by default. Switch when they ask for a language, or start speaking Hindi.
+    wanted = rules.language_request(reply)
+    if wanted:
+        details["language"] = wanted
+        return changes  # ask the same thing again in that language
+
     new = llm.understand(reply, asked)
-    details["language"] = new["language"]
+    if new["language"] == "hi":
+        details["language"] = "hi"
     for field in ("problem", "landmark"):
         details[field] = new[field] or details[field]
 
