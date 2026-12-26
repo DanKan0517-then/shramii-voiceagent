@@ -68,7 +68,7 @@ If Groq fails, keyword rules in `agent/rules.py` take over so the call can go on
 | Do not call again | Saved on the customer and checked before every call. A human settles the visit without phoning |
 | Wants another day | Slot is released and a human books the new day |
 
-Freed slots go to whoever has waited longest and wants that slot. People who can take any slot go last. They get a call too, because they also need to confirm.
+Booked customers choose first. Once all of them have been called, freed slots go to whoever has waited longest and wants that slot. People who can take any slot go last. They get a call too, because they also need to confirm.
 
 ## Databases
 

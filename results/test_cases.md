@@ -124,10 +124,10 @@ Agent: Hi Kavya, this is Tara, the automated assistant at your repair service. Y
 Agent: Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 Customer: 3
 Agent: No problem, let us find a better time.
-Agent: For tomorrow I have 2 to 4 PM, 4 to 6 PM. Which one works?
+Agent: For tomorrow I have 11 AM to 1 PM, 2 to 4 PM, 4 to 6 PM. Which one works?
 Customer: 9 to 11
 Agent: Ah, 9 to 11 AM is already full.
-Agent: For tomorrow I have 2 to 4 PM, 4 to 6 PM. Which one works?
+Agent: For tomorrow I have 11 AM to 1 PM, 2 to 4 PM, 4 to 6 PM. Which one works?
 Customer: 2 to 4
 Agent: So, what is the washing machine doing wrong?
 Customer: Loud noise, near the bus stand

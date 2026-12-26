@@ -101,13 +101,20 @@ def calling_agent(state: State, config: RunnableConfig):
 
 
 # ---------- 2. detail agent ----------
+def slots_to_offer(state):
+    """Free slots, plus the customer's own slot unless they said they will not be home then."""
+    own = None if state["not_home"] else state["visit"]["slot"]
+    free = db.open_slots()
+    return [s for s in db.SLOTS if s in free or s == own]
+
+
 def next_question(state, details):
     """The next missing thing to ask, or None when we have everything."""
     lang = details["language"]
     if not state["action"]:
         return text("ask_action", lang)
     if state["action"] == "reschedule" and not details["preferred_slot"]:
-        slots = ", ".join(slot_name(s, lang) for s in db.open_slots())
+        slots = ", ".join(slot_name(s, lang) for s in slots_to_offer(state))
         return text("ask_slot", lang, slots=slots)
     if not details["problem"]:
         return text("ask_problem", lang, appliance=state["visit"]["appliance"])
@@ -129,6 +136,8 @@ def detail_agent(state: State, config: RunnableConfig):
     # Ask, unless the customer already said something we have not processed.
     reply, asked = state["heard"], state["asked"]
     if reply is None:
+        if state["action"] == "reschedule" and not details["preferred_slot"] and not slots_to_offer(state):
+            return hand_over("No free slot left tomorrow", release_slot=state["not_home"])
         asked = next_question(state, details)
         if asked is None:
             return finish_details(state, phone, changes)
@@ -188,8 +197,6 @@ def detail_agent(state: State, config: RunnableConfig):
         else:
             phone.say(text("slot_full", details["language"], slot=slot_name(slot, details["language"])))
             changes["action"] = "reschedule"
-            if not db.open_slots():
-                return hand_over("Asked for a full slot and nothing else is free")
     elif new["slot_is_vague"]:
         changes.update(action="reschedule", vague_count=state["vague_count"] + 1)
         if changes["vague_count"] >= 2:
@@ -273,7 +280,10 @@ def decision_agent(state: State):
     so the result is repeatable and easy to explain.
     """
     promoted = []
-    waiting = db.query("""SELECT w.* FROM waiting_list w JOIN customers c ON c.id = w.customer_id
+    # Booked customers choose first. The waiting list gets what is left once all of them have been called.
+    still_to_call = db.query("SELECT 1 FROM visits WHERE source = 'booking' AND status = 'booked' AND visit_date = %s",
+                             (db.tomorrow(),))
+    waiting = [] if still_to_call else db.query("""SELECT w.* FROM waiting_list w JOIN customers c ON c.id = w.customer_id
                           WHERE w.visit_id IS NULL AND NOT c.do_not_call
                           ORDER BY w.preferred_slot IS NULL, w.id""")
     # Longest wait first, but people who can take any slot go last so they do not use up a slot someone needs.
