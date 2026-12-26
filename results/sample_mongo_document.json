@@ -1,0 +1,47 @@
+{
+  "_id": {
+    "$oid": "6b2fdd3141470375259b6014"
+  },
+  "run_id": "eedc5372-4428-40e2-ba2e-f1eb6ffaa3aa",
+  "visit_id": 1,
+  "customer": "Asha Verma",
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।"
+    },
+    {
+      "speaker": "customer",
+      "text": "1"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, your visit is confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just tell me."
+    },
+    {
+      "speaker": "agent",
+      "text": "What is the problem with your washing machine?"
+    },
+    {
+      "speaker": "customer",
+      "text": "मशीन का पानी नहीं निकल रहा, सिटी मॉल के पास"
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद। आपकी विज़िट कल सुबह 9 से 11 तय है।"
+    }
+  ],
+  "extracted": {
+    "problem": "मशीन का पानी नहीं निकल रहा",
+    "landmark": "सिटी मॉल के पास",
+    "preferred_slot": "09-11",
+    "language": "hi",
+    "appliance": "washing machine"
+  },
+  "status": "confirmed",
+  "needs_human": false,
+  "human_reason": null,
+  "ended_at": {
+    "$date": "2026-12-26T15:28:49.371Z"
+  }
+}

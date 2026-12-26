@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: shramii-voiceagent
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false        # typed in the Render dashboard, never in the repo
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_TRACING
+        value: "false"
+      - key: LANGSMITH_PROJECT
+        value: shramii-voice-agent

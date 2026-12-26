@@ -1,0 +1,17 @@
+flowchart TD
+    S([Start]) --> N[next_call<br/>take next visit, skip do-not-call]
+    N -->|visit found| C[1. calling_agent<br/>menu, read key, save response]
+    N -->|nobody left| D[3. decision_agent<br/>fill free slots, give reasons]
+    C -->|1 confirm, 3 reschedule<br/>or speech| T[2. detail_agent<br/>problem, landmark, slot to JSON]
+    C -->|2 cancel| V[save_call<br/>Postgres and MongoDB]
+    C -->|no answer or<br/>wrong key twice| H[human_handoff]
+    T -->|something missing| T
+    T -->|question| F[faq_agent<br/>RAG on FAQ and prices]
+    F -->|answer found| T
+    F -->|not in FAQ| H
+    T -->|urgent, unclear, other day,<br/>do not call, silent| H
+    T -->|complete or cancelled| V
+    H --> V
+    V --> N
+    D -->|slot filled| N
+    D -----> E([End])

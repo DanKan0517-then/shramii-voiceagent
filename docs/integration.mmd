@@ -1,0 +1,12 @@
+flowchart LR
+    B[Booking platform] -->|1. webhook visit.booked<br/>visit.updated| A[API service]
+    A --> P[(Postgres)]
+    P -->|2. 5 PM job, one per visit| Q[Job queue]
+    Q --> W[Call worker<br/>LangGraph]
+    W <-->|3. call, keys, speech| T[Twilio or Exotel]
+    W <--> G[Groq LLM]
+    W --> P
+    W --> M[(MongoDB)]
+    P -->|4. outbox: signed webhook<br/>visit.confirmed, cancelled, moved| B
+    W -->|5. unclear or urgent| H[Human dashboard]
+    H -->|resolve| A

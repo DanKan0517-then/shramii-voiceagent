@@ -1,0 +1,145 @@
+No GROQ_API_KEY: using the keyword backup
+
+--- Call to Asha Verma (visit 1, washing machine, 09-11) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 1
+  Agent:    Thank you, your visit is confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just tell me.
+  Agent:    What is the problem with your washing machine?
+  Customer: मशीन का पानी नहीं निकल रहा, सिटी मॉल के पास
+  Agent:    धन्यवाद। आपकी विज़िट कल सुबह 9 से 11 तय है।
+
+--- Call to Rohit Nair (visit 2, refrigerator, 09-11) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 2
+  Agent:    Your visit is cancelled. Thank you for telling us.
+
+--- Call to Meena Iyer (visit 3, microwave, 09-11) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: (silence)
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: (silence)
+  >> HUMAN: No answer after 2 attempts
+
+--- Call to Imran Khan (visit 4, air conditioner, 11-13) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 7
+  Agent:    Sorry, that is not a valid choice.
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 1
+  Agent:    Thank you, your visit is confirmed for tomorrow, 11 AM to 1 PM. If another slot suits you better, just tell me.
+  Agent:    What is the problem with your air conditioner?
+  Customer: It is not cooling
+  Agent:    What is a landmark near your address?
+  Customer: Opposite Anna Nagar metro station
+  Agent:    Thank you. Your visit is set for tomorrow, 11 AM to 1 PM.
+
+--- Call to Kavya Reddy (visit 5, washing machine, 11-13) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 3
+  Agent:    Sure, let us find a new time.
+  Agent:    Which slot suits you tomorrow: 9 to 11 AM, 2 to 4 PM, 4 to 6 PM?
+  Customer: 4 to 6 PM please
+  Agent:    What is the problem with your washing machine?
+  Customer: It makes a loud noise
+  Agent:    What is a landmark near your address?
+  Customer: Near the bus stand
+  Agent:    Thank you. Your visit is set for tomorrow, 4 to 6 PM.
+
+--- Call to Suresh Patil (visit 6, water purifier, 11-13) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 1
+  Agent:    Thank you, your visit is confirmed for tomorrow, 11 AM to 1 PM. If another slot suits you better, just tell me.
+  Agent:    What is the problem with your water purifier?
+  Customer: Actually, I will not be home
+  Agent:    No problem, I have removed the confirmation.
+  Agent:    Which slot suits you tomorrow: 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM?
+  Customer: Next Monday is better
+  Agent:    Our team will contact you to settle this.
+  >> HUMAN: Wants a different day: Next Monday is better
+
+--- Call to Neelam Gupta (visit 7, refrigerator, 14-16) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 1
+  Agent:    Thank you, your visit is confirmed for tomorrow, 2 to 4 PM. If another slot suits you better, just tell me.
+  Agent:    What is the problem with your refrigerator?
+  Customer: There is a burning smell from the fridge
+  Agent:    Please stop using the appliance and switch it off at the mains if it is safe to do so. I am passing this to our team right now.
+  >> HUMAN: URGENT safety risk: There is a burning smell from the fridge
+
+--- Call to John Mathew (visit 8, air conditioner, 14-16) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 1
+  Agent:    Thank you, your visit is confirmed for tomorrow, 2 to 4 PM. If another slot suits you better, just tell me.
+  Agent:    What is the problem with your air conditioner?
+  Customer: How much will the repair cost?
+  Agent:    I do not have that information. A team member will call you back with the answer.
+  >> HUMAN: Question not in FAQ: How much will the repair cost?
+
+--- Call to Farah Sheikh (visit 9, microwave, 16-18) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: Do not call me again
+  Agent:    Understood. We will not call you again.
+  >> HUMAN: Asked not to be called again. Do not phone; settle the visit another way
+
+--- Call to Vikram Singh (visit 10, washing machine, 16-18) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: Come sometime after lunch, maybe
+  Agent:    Which slot suits you tomorrow: 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM?
+  Customer: 2 to 4
+  Agent:    What is the problem with your washing machine?
+  Customer: Drum is not spinning, near Shiv temple
+  Agent:    Thank you. Your visit is set for tomorrow, 2 to 4 PM.
+
+--- Call to Pooja Das (visit 11, refrigerator, 16-18) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 1
+  Agent:    Thank you, your visit is confirmed for tomorrow, 4 to 6 PM. If another slot suits you better, just tell me.
+  Agent:    What is the problem with your refrigerator?
+  Customer: Fridge is not cooling
+  Agent:    What is a landmark near your address?
+  Customer: Behind City Hospital
+  Agent:    Thank you. Your visit is set for tomorrow, 4 to 6 PM.
+
+--- Call to Lata Joshi (visit 12, washing machine, 09-11) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 1
+  Agent:    Thank you, your visit is confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just tell me.
+  Agent:    What is the problem with your washing machine?
+  Customer: What is the visit charge?
+  Agent:    The visit and inspection charge is Rs 299. It is waived if you go ahead with the repair.
+  Agent:    What is the problem with your washing machine?
+  Customer: Machine se pani leak ho raha hai, SBI bank ke paas
+  Agent:    धन्यवाद। आपकी विज़िट कल सुबह 9 से 11 तय है।
+
+--- Call to Deepak Rao (visit 13, microwave, 11-13) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: 2
+  Agent:    Your visit is cancelled. Thank you for telling us.
+
+--- Call to Arjun Menon (visit 14, air conditioner, 11-13) ---
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: (silence)
+  Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule. / कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।
+  Customer: (silence)
+  >> HUMAN: No answer after 2 attempts
+
+Schedule for 2026-12-27
+  Ravi    09-11  Asha Verma    washing machine  confirmed - Customer confirmed the visit
+  Ravi    11-13  Imran Khan    air conditioner  confirmed - Customer confirmed the visit
+  Ravi    14-16  Neelam Gupta  refrigerator     confirmed [HUMAN] - URGENT safety risk: There is a burning smell from the fridge (14-16 held)
+  Ravi    16-18  Farah Sheikh  microwave        unconfirmed [HUMAN] - Asked not to be called again. Do not phone; settle the visit another way (16-18 held)
+  Salman  09-11  Lata Joshi    washing machine  confirmed - Customer confirmed the visit
+  Salman  14-16  John Mathew   air conditioner  confirmed [HUMAN] - Question not in FAQ: How much will the repair cost? (14-16 held)
+  Salman  16-18  Pooja Das     refrigerator     confirmed - Customer confirmed the visit
+  Priya   09-11  Meena Iyer    microwave        unconfirmed [HUMAN] - No answer after 2 attempts (09-11 held)
+  Priya   11-13  Arjun Menon   air conditioner  unconfirmed [HUMAN] - No answer after 2 attempts (11-13 held)
+  Priya   14-16  Vikram Singh  washing machine  rescheduled - Customer moved to 14-16 and a technician was free
+  Priya   16-18  Kavya Reddy   washing machine  rescheduled - Customer moved to 16-18 and a technician was free
+
+Cases sent to a human
+  visit  3 Meena Iyer    No answer after 2 attempts
+  visit  6 Suresh Patil  Wants a different day: Next Monday is better
+  visit  7 Neelam Gupta  URGENT safety risk: There is a burning smell from the fridge
+  visit  8 John Mathew   Question not in FAQ: How much will the repair cost?
+  visit  9 Farah Sheikh  Asked not to be called again. Do not phone; settle the visit another way
+  visit 14 Arjun Menon   No answer after 2 attempts
