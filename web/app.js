@@ -182,7 +182,7 @@ async function refresh() {
 
 // ---------- test cases ----------
 async function playCase(c, result) {
-  document.querySelectorAll("#cases .result").forEach(r => { r.textContent = ""; r.className = "result"; });
+  result.className = "result";
   result.textContent = "Playing";
   try {
     await api("/api/reset", {}); await refresh(); $("who").value = c.visit;
