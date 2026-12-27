@@ -67,6 +67,15 @@ def has_key():
     return bool(os.getenv("GROQ_API_KEY"))
 
 
+backup_log = []  # why the keyword backup was used, one entry per reply
+
+
+def note_backup(error):
+    if error:
+        backup_log.append(type(error).__name__)
+        print(f"  (Groq failed: {type(error).__name__}: {str(error)[:200]}. Using the backup)")
+
+
 def groq(schema):
     model = ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=0,
                      reasoning_effort="low", timeout=20, max_retries=2)
@@ -75,12 +84,16 @@ def groq(schema):
 
 def understand(reply, asked):
     """Customer reply -> dict with the CallDetails fields."""
-    backup = RunnableLambda(lambda x: CallDetails(**rules.extract(x["reply"], x["asked"])), name="keyword_backup")
+    def keyword_backup(x):
+        note_backup(x.get("error"))
+        return CallDetails(**rules.extract(x["reply"], x["asked"]))
+
+    backup = RunnableLambda(keyword_backup, name="keyword_backup")
     chain = backup
     if has_key():
         chain = EXTRACT_PROMPT | groq(CallDetails)
         if os.getenv("DISABLE_BACKUP") != "1":  # set only by `main.py trace-fail`
-            chain = chain.with_fallbacks([backup])
+            chain = chain.with_fallbacks([backup], exception_key="error")
     details = chain.invoke({"reply": reply, "asked": asked}).model_dump()
 
     # Safety net: these two must never depend on the LLM alone.

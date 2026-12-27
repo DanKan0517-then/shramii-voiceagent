@@ -9,7 +9,7 @@ from langchain_core.runnables import RunnableLambda
 from langchain_core.vectorstores import InMemoryVectorStore
 
 from .db import ROOT
-from .llm import FAQ_PROMPT, FaqAnswer, groq, has_key
+from .llm import FAQ_PROMPT, FaqAnswer, groq, has_key, note_backup
 
 STOP_WORDS = "the is a of what how do you your will for on in to i can my there".split()
 
@@ -52,11 +52,12 @@ def answer(question, language="en"):
     hits = store.similarity_search_with_score(question, k=3)
     context = "\n\n".join(doc.page_content for doc, _ in hits)
 
-    def backup(_):  # no LLM: only trust a strong match
+    def backup(x):  # no LLM: only trust a strong match
+        note_backup(x.get("error"))
         doc, score = hits[0]
         return FaqAnswer(found=score >= 0.5, answer=doc.metadata["answer"] if score >= 0.5 else "")
 
     chain = RunnableLambda(backup, name="best_match_backup")
     if has_key():
-        chain = (FAQ_PROMPT | groq(FaqAnswer)).with_fallbacks([chain])
+        chain = (FAQ_PROMPT | groq(FaqAnswer)).with_fallbacks([chain], exception_key="error")
     return chain.invoke({"question": question, "context": context, "language": language}).model_dump()
