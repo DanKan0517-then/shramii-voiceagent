@@ -36,6 +36,7 @@ class State(TypedDict, total=False):
     question: str | None
     turns: int
     vague_count: int
+    afternoon: bool         # customer said "after lunch" or similar
     not_home: bool          # customer said they cannot be there for the booked slot
     release_slot: bool
     human_reason: str | None
@@ -57,7 +58,7 @@ def next_call(state: State, config: RunnableConfig):
         get_phone(config).start(visit)
         return {"queue": queue, "visit": visit, "action": None, "heard": None, "asked": "", "question": None,
                 "details": {"problem": None, "landmark": None, "preferred_slot": None, "language": "en"},
-                "turns": 0, "vague_count": 0, "not_home": False, "release_slot": False,
+                "turns": 0, "vague_count": 0, "not_home": False, "afternoon": False, "release_slot": False,
                 "human_reason": None, "goto": "calling_agent"}
     return {"queue": [], "visit": None, "goto": "decision_agent"}
 
@@ -105,7 +106,9 @@ def slots_to_offer(state):
     """Free slots, plus the customer's own slot unless they said they will not be home then."""
     own = None if state["not_home"] else state["visit"]["slot"]
     free = db.open_slots()
-    return [s for s in db.SLOTS if s in free or s == own]
+    offer = [s for s in db.SLOTS if s in free or s == own]
+    later = [s for s in offer if s in ("14-16", "16-18")]
+    return later if state["afternoon"] and later else offer
 
 
 def next_question(state, details):
@@ -198,7 +201,8 @@ def detail_agent(state: State, config: RunnableConfig):
             phone.say(text("slot_full", details["language"], slot=slot_name(slot, details["language"])))
             changes["action"] = "reschedule"
     elif new["slot_is_vague"]:
-        changes.update(action="reschedule", vague_count=state["vague_count"] + 1)
+        changes.update(action="reschedule", vague_count=state["vague_count"] + 1,
+                       afternoon=bool(rules.AFTERNOON.search(reply)))
         if changes["vague_count"] >= 2:
             return hand_over(f"Time still unclear after asking again: {reply}", release_slot=state["not_home"])
     return changes

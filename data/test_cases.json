@@ -1,0 +1,14 @@
+[
+  {"title": "1a. Presses 7, then 1", "visit": 4, "replies": ["7", "1", "It is not cooling, near Anna Nagar metro"], "status": "confirmed", "slot": "11-13", "human": null, "on_site": true, "expect": "Asks again, then confirms"},
+  {"title": "1b. Presses 7 twice", "visit": 4, "replies": ["7", "7"], "status": "unconfirmed", "slot": "11-13", "human": "wrong key", "on_site": false, "expect": ""},
+  {"title": "2. Does not answer", "visit": 3, "replies": [null, null], "status": "unconfirmed", "slot": "09-11", "human": "No answer", "on_site": true, "expect": "Tries twice, holds the slot, tells a person"},
+  {"title": "3. Presses 1, then says he will not be home", "visit": 6, "replies": ["1", "Actually, I will not be home", "4 to 6 PM", "Water is leaking, near City Mall"], "status": "rescheduled", "slot": "16-18", "human": null, "on_site": true, "expect": "Takes back the confirmation and finds a new slot"},
+  {"title": "4a. Vague time, then picks a slot", "visit": 10, "replies": ["3", "Come sometime after lunch, maybe", "2 to 4", "Drum is not spinning, near Shiv temple"], "status": "rescheduled", "slot": "14-16", "human": null, "on_site": true, "expect": "Asks which afternoon slot"},
+  {"title": "4b. Vague time twice", "visit": 10, "replies": ["3", "Come sometime after lunch, maybe", "Maybe in the afternoon"], "status": "unconfirmed", "slot": "16-18", "human": "unclear", "on_site": false, "expect": ""},
+  {"title": "5. Asks for a slot that is full", "visit": 5, "replies": ["3", "9 to 11", "2 to 4", "Loud noise, near the bus stand"], "status": "rescheduled", "slot": "14-16", "human": null, "on_site": true, "expect": "Says it is full and offers the free ones"},
+  {"title": "6. Burning smell", "visit": 7, "replies": ["1", "There is a burning smell from the fridge"], "status": "confirmed", "slot": "14-16", "human": "URGENT", "on_site": true, "expect": "Tells them to switch it off, alerts a person"},
+  {"title": "7. Asks the repair cost", "visit": 8, "replies": ["1", "How much will the repair cost?"], "status": "confirmed", "slot": "14-16", "human": "not in FAQ", "on_site": true, "expect": "Does not guess, passes it to a person"},
+  {"title": "7b. Asks something with no match in the FAQ", "visit": 8, "replies": ["1", "Bhaiya discount milega?"], "status": "confirmed", "slot": "14-16", "human": "not in FAQ", "on_site": false, "expect": ""},
+  {"title": "8. Do not call me again", "visit": 9, "replies": ["Do not call me again"], "status": "unconfirmed", "slot": "16-18", "human": "Do not phone", "on_site": true, "expect": "Never phones them again, a person settles it"},
+  {"title": "Extra: asks for Hindi, then answers by voice without punctuation", "visit": 1, "replies": ["Hindi please", "haan", "paani nahi nikal raha", "City Mall"], "status": "confirmed", "slot": "09-11", "human": null, "on_site": false, "expect": ""}
+]

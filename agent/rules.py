@@ -18,6 +18,7 @@ OTHER_DAY = re.compile(r"another day|next week|day after|\b(mon|tues|wednes|thur
                        r"परसों|अगले हफ्ते|किसी और दिन", re.I)
 VAGUE = re.compile(r"lunch|afternoon|evening|morning|sometime|any ?time|maybe|shayad|dopahar|shaam|subah|"
                    r"शायद|दोपहर|शाम|सुबह|कभी भी", re.I)
+AFTERNOON = re.compile(r"lunch|afternoon|evening|dopahar|shaam|दोपहर|शाम", re.I)
 SYMPTOM = re.compile(r"\bnot\b|n't|nahi|noise|leak|broken|problem|kharab|smell|stop|"
                      r"नहीं|खराब|आवाज|लीक|टपक", re.I)
 LANDMARK = re.compile(r"\bnear\b|opposite|behind|next to|ke paas|ke saamne|के पास|के सामने|के पीछे", re.I)

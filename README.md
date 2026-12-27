@@ -1,6 +1,6 @@
 # Voice AI agent for repair visits
 
-Tara, an automated voice agent, calls customers about tomorrow's repair visit, collects the details by voice, and builds the technician schedule. She speaks English and switches to Hindi when the customer asks for it or speaks it. All data is mock data and no real phone is called.
+DK, an automated voice agent, calls customers about tomorrow's repair visit, collects the details by voice, and builds the technician schedule. It speaks English and switches to Hindi when the customer asks for it or speaks it. All data is mock data and no real phone is called.
 
 **Live demo:** https://shramii-voiceagent.onrender.com (use Chrome or Edge and allow the microphone; the free server takes about a minute to wake up)
 
@@ -36,7 +36,7 @@ python main.py trace-fail    # one failing run for LangSmith (wrong model name, 
 
 ## Web demo
 
-`uvicorn server:app --port 8000`, then open http://localhost:8000 in Chrome or Edge. Press Call, listen, and talk back. You can also use the keypad or type.
+`uvicorn server:app --port 8000`, then open http://localhost:8000 in Chrome or Edge. Press Call, listen, and talk back. The 8 test cases are on the page too: press one and it plays as a call, then shows whether it passed. You can also use the keypad or type.
 
 The browser is the phone line. It speaks the agent's lines (`speechSynthesis`) and turns the customer's voice into text (`SpeechRecognition`), so the graph only ever sees text. This is free and needs no extra key. In Chrome, the audio is sent to Google to be turned into text. Hindi speech needs a Hindi voice on the device; without one the words are shown on screen.
 

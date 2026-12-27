@@ -1,7 +1,7 @@
 No GROQ_API_KEY: using the keyword backup
 
 --- Call to Asha Verma (visit 1, washing machine, 09-11) ---
-  Agent:    Hi Asha, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 9 to 11 AM.
+  Agent:    Hi Asha, this is DK, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 9 to 11 AM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
   Agent:    Lovely, you are confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just say so.
@@ -10,13 +10,13 @@ No GROQ_API_KEY: using the keyword backup
   Agent:    धन्यवाद। आपकी विज़िट कल सुबह 9 से 11 तय है।
 
 --- Call to Rohit Nair (visit 2, refrigerator, 09-11) ---
-  Agent:    Hi Rohit, this is Tara, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 9 to 11 AM.
+  Agent:    Hi Rohit, this is DK, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 9 to 11 AM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 2
   Agent:    Done, your visit is cancelled. Thanks for telling us, someone else can use that slot.
 
 --- Call to Meena Iyer (visit 3, microwave, 09-11) ---
-  Agent:    Hi Meena, this is Tara, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 9 to 11 AM.
+  Agent:    Hi Meena, this is DK, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 9 to 11 AM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: (silence)
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
@@ -24,7 +24,7 @@ No GROQ_API_KEY: using the keyword backup
   >> HUMAN: No answer after 2 attempts
 
 --- Call to Imran Khan (visit 4, air conditioner, 11-13) ---
-  Agent:    Hi Imran, this is Tara, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Hi Imran, this is DK, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 11 AM to 1 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 7
   Agent:    Hmm, that key does nothing here. Let us try once more.
@@ -38,7 +38,7 @@ No GROQ_API_KEY: using the keyword backup
   Agent:    All set. The technician will see you tomorrow, 11 AM to 1 PM. Have a good day!
 
 --- Call to Kavya Reddy (visit 5, washing machine, 11-13) ---
-  Agent:    Hi Kavya, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Hi Kavya, this is DK, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 11 AM to 1 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 3
   Agent:    No problem, let us find a better time.
@@ -51,7 +51,7 @@ No GROQ_API_KEY: using the keyword backup
   Agent:    All set. The technician will see you tomorrow, 4 to 6 PM. Have a good day!
 
 --- Call to Suresh Patil (visit 6, water purifier, 11-13) ---
-  Agent:    Hi Suresh, this is Tara, the automated assistant at your repair service. Your water purifier visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Hi Suresh, this is DK, the automated assistant at your repair service. Your water purifier visit is booked for tomorrow, 11 AM to 1 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
   Agent:    Lovely, you are confirmed for tomorrow, 11 AM to 1 PM. If another slot suits you better, just say so.
@@ -64,7 +64,7 @@ No GROQ_API_KEY: using the keyword backup
   >> HUMAN: Wants a different day: Next Monday is better
 
 --- Call to Neelam Gupta (visit 7, refrigerator, 14-16) ---
-  Agent:    Hi Neelam, this is Tara, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 2 to 4 PM.
+  Agent:    Hi Neelam, this is DK, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 2 to 4 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
   Agent:    Lovely, you are confirmed for tomorrow, 2 to 4 PM. If another slot suits you better, just say so.
@@ -74,7 +74,7 @@ No GROQ_API_KEY: using the keyword backup
   >> HUMAN: URGENT safety risk: There is a burning smell from the fridge
 
 --- Call to John Mathew (visit 8, air conditioner, 14-16) ---
-  Agent:    Hi John, this is Tara, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 2 to 4 PM.
+  Agent:    Hi John, this is DK, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 2 to 4 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
   Agent:    Lovely, you are confirmed for tomorrow, 2 to 4 PM. If another slot suits you better, just say so.
@@ -84,24 +84,24 @@ No GROQ_API_KEY: using the keyword backup
   >> HUMAN: Question not in FAQ: How much will the repair cost?
 
 --- Call to Farah Sheikh (visit 9, microwave, 16-18) ---
-  Agent:    Hi Farah, this is Tara, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 4 to 6 PM.
+  Agent:    Hi Farah, this is DK, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 4 to 6 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: Do not call me again
   Agent:    Understood. We will not call you again.
   >> HUMAN: Asked not to be called again. Do not phone; settle the visit another way
 
 --- Call to Vikram Singh (visit 10, washing machine, 16-18) ---
-  Agent:    Hi Vikram, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 4 to 6 PM.
+  Agent:    Hi Vikram, this is DK, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 4 to 6 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: Come sometime after lunch, maybe
-  Agent:    For tomorrow I have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM, 4 to 6 PM. What works for you?
+  Agent:    For tomorrow I have 2 to 4 PM, 4 to 6 PM. What works for you?
   Customer: 2 to 4
   Agent:    So, what is the washing machine doing wrong?
   Customer: Drum is not spinning, near Shiv temple
   Agent:    All set. The technician will see you tomorrow, 2 to 4 PM. Have a good day!
 
 --- Call to Pooja Das (visit 11, refrigerator, 16-18) ---
-  Agent:    Hi Pooja, this is Tara, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 4 to 6 PM.
+  Agent:    Hi Pooja, this is DK, the automated assistant at your repair service. Your refrigerator visit is booked for tomorrow, 4 to 6 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
   Agent:    Lovely, you are confirmed for tomorrow, 4 to 6 PM. If another slot suits you better, just say so.
@@ -112,7 +112,7 @@ No GROQ_API_KEY: using the keyword backup
   Agent:    All set. The technician will see you tomorrow, 4 to 6 PM. Have a good day!
 
 --- Call to Lata Joshi (visit 12, washing machine, 09-11) ---
-  Agent:    Hi Lata, this is Tara, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 9 to 11 AM.
+  Agent:    Hi Lata, this is DK, the automated assistant at your repair service. Your washing machine visit is booked for tomorrow, 9 to 11 AM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 1
   Agent:    Lovely, you are confirmed for tomorrow, 9 to 11 AM. If another slot suits you better, just say so.
@@ -124,20 +124,20 @@ No GROQ_API_KEY: using the keyword backup
   Agent:    धन्यवाद। आपकी विज़िट कल सुबह 9 से 11 तय है।
 
 --- Call to Deepak Rao (visit 13, microwave, 11-13) ---
-  Agent:    Hi Deepak, this is Tara, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Hi Deepak, this is DK, the automated assistant at your repair service. Your microwave visit is booked for tomorrow, 11 AM to 1 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: 2
   Agent:    Done, your visit is cancelled. Thanks for telling us, someone else can use that slot.
 
 --- Call to Arjun Menon (visit 14, air conditioner, 11-13) ---
-  Agent:    Hi Arjun, this is Tara, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 11 AM to 1 PM.
+  Agent:    Hi Arjun, this is DK, the automated assistant at your repair service. Your air conditioner visit is booked for tomorrow, 11 AM to 1 PM.
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: (silence)
   Agent:    Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
   Customer: (silence)
   >> HUMAN: No answer after 2 attempts
 
-Schedule for 2026-12-27
+Schedule for 2026-12-28
   Ravi    09-11  Asha Verma    washing machine  confirmed - Customer confirmed the visit
   Ravi    11-13  Imran Khan    air conditioner  confirmed - Customer confirmed the visit
   Ravi    14-16  Neelam Gupta  refrigerator     confirmed [HUMAN] - URGENT safety risk: There is a burning smell from the fridge (14-16 held)

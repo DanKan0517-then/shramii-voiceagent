@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tara, repair visit voice agent</title>
+<title>DK, repair visit voice agent</title>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <main>
   <section class="booth" aria-label="Phone">
-    <h1>Pick up, it’s Tara about your repair</h1>
-    <p class="intro">You play the customer. Tara talks, you talk back. All customers are made up.</p>
+    <h1>Pick up, it’s DK about your repair</h1>
+    <p class="intro">You play the customer. DK talks, you talk back. All customers are made up.</p>
 
     <label for="who">Answer as</label>
     <div class="row"><select id="who"></select><button class="call" id="call">Call</button></div>
@@ -34,11 +34,14 @@
     <div class="bar"><h2>Technicians, <span id="date"></span></h2>
       <div class="row"><button id="day">Run the full day</button><button id="reset">Reset data</button></div></div>
     <div class="scroll" tabindex="0" aria-label="Schedule by technician"><table id="schedule"></table></div>
+    <h2>Test cases</h2>
+    <p class="hint">Press one and it plays as a call. This resets the data first.</p>
+    <ol class="cases" id="cases"></ol>
     <div class="two">
       <div><h2>This call</h2><ol id="log"></ol></div>
       <div><h2>Needs a person</h2><ul id="humans"></ul></div>
     </div>
-    <details open><summary>What Tara wrote down (JSON)</summary><pre id="json"></pre></details>
+    <details open><summary>What DK wrote down (JSON)</summary><pre id="json"></pre></details>
     <p id="mode"></p>
   </section>
 </main>

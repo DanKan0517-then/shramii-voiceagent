@@ -6,9 +6,9 @@ SLOT_NAMES = {
 }
 
 TEXT = {
-    "greeting": ("Hi {customer}, this is Tara, the automated assistant at your repair service. "
+    "greeting": ("Hi {customer}, this is DK, the automated assistant at your repair service. "
                  "Your {appliance} visit is booked for tomorrow, {slot}.",
-                 "नमस्ते {customer}, मैं तारा हूँ, आपकी रिपेयर सर्विस की ऑटोमेटेड असिस्टेंट। आपकी विज़िट कल {slot} है।"),
+                 "नमस्ते {customer}, मैं DK हूँ, आपकी रिपेयर सर्विस की ऑटोमेटेड असिस्टेंट। आपकी विज़िट कल {slot} है।"),
     "menu": ("Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
              "कल की विज़िट कन्फर्म करने के लिए 1, कैंसल के लिए 2, समय बदलने के लिए 3 दबाएं।"),
     "wrong_key": ("Hmm, that key does nothing here. Let us try once more.", "माफ़ कीजिए, यह सही विकल्प नहीं है।"),
@@ -29,7 +29,7 @@ TEXT = {
                     "मेरे पास यह जानकारी नहीं है। हमारी टीम आपको कॉल करके बताएगी।"),
     "urgent": ("Please stop using it now, and switch it off at the mains if that is safe. "
                "I am passing this to our team right away.",
-               "कृपया उपकरण का इस्तेमाल बंद करें और सुरक्षित हो तो मेन स्विच बंद कर दें। मैं अभी हमारी टीम को बता रही हूँ।"),
+               "कृपया उपकरण का इस्तेमाल बंद करें और सुरक्षित हो तो मेन स्विच बंद कर दें। मैं अभी हमारी टीम को बता रहा हूँ।"),
     "do_not_call": ("Understood. We will not call you again.", "ठीक है, हम आपको दोबारा कॉल नहीं करेंगे।"),
     "human": ("Let me get a person to sort this out. Our team will contact you.", "हमारी टीम आपसे संपर्क करके इसे तय करेगी।"),
 }

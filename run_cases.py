@@ -13,30 +13,13 @@ from agent.phone import ScriptedPhone
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-# title, visit id, customer replies, expected status, expected slot, text expected in the human reason (None = no human)
-CASES = [
-    ("1a. Presses 7, then 1", 4, ["7", "1", "It is not cooling, near Anna Nagar metro"], "confirmed", "11-13", None),
-    ("1b. Presses 7 twice", 4, ["7", "7"], "unconfirmed", "11-13", "wrong key"),
-    ("2. Does not answer", 3, [None, None], "unconfirmed", "09-11", "No answer"),
-    ("3. Presses 1, then says he will not be home", 6,
-     ["1", "Actually, I will not be home", "4 to 6 PM", "Water is leaking, near City Mall"], "rescheduled", "16-18", None),
-    ("4a. Vague time, then picks a slot", 10,
-     ["3", "Come sometime after lunch, maybe", "2 to 4", "Drum is not spinning, near Shiv temple"],
-     "rescheduled", "14-16", None),
-    ("4b. Vague time twice", 10, ["3", "Come sometime after lunch, maybe", "Maybe in the afternoon"],
-     "unconfirmed", "16-18", "unclear"),
-    ("5. Asks for a slot that is full", 5, ["3", "9 to 11", "2 to 4", "Loud noise, near the bus stand"],
-     "rescheduled", "14-16", None),
-    ("6. Burning smell", 7, ["1", "There is a burning smell from the fridge"], "confirmed", "14-16", "URGENT"),
-    ("7. Asks the repair cost", 8, ["1", "How much will the repair cost?"], "confirmed", "14-16", "not in FAQ"),
-    ("7b. Asks something with no match in the FAQ", 8, ["1", "Bhaiya discount milega?"], "confirmed", "14-16", "not in FAQ"),
-    ("8. Do not call me again", 9, ["Do not call me again"], "unconfirmed", "16-18", "Do not phone"),
-    ("Extra: asks for Hindi, then answers by voice without punctuation", 1,
-     ["Hindi please", "haan", "paani nahi nikal raha", "City Mall"], "confirmed", "09-11", None),
-]
+# Shared with the web page. "human" is text expected in the human reason, or null when no human is needed.
+CASES = json.loads((db.ROOT / "data/test_cases.json").read_text(encoding="utf-8"))
 
 
-def run_case(title, visit_id, replies, status, slot, human):
+def run_case(case):
+    title, visit_id, replies = case["title"], case["visit"], case["replies"]
+    status, slot, human = case["status"], case["slot"], case["human"]
     print(f"\n===== {title}")
     db.seed(with_waiting_list=False)
     phone = ScriptedPhone({visit_id: replies})
@@ -76,7 +59,7 @@ def double_booking():
 
 
 if __name__ == "__main__":
-    results = [run_case(*case) for case in CASES] + [double_booking()]
+    results = [run_case(case) for case in CASES] + [double_booking()]
     mode = f"Groq ({os.getenv('GROQ_MODEL', 'openai/gpt-oss-120b')})" if llm.has_key() else "keyword backup (no GROQ_API_KEY set)"
     passed = sum(ok for ok, _ in results)
     report = ["# Test case results", "", f"Language reading: {mode}. Passed {passed} of {len(results)}.",

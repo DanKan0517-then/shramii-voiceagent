@@ -93,6 +93,12 @@ def health():
     return {"ok": True}
 
 
+@app.get("/api/cases")
+def cases():
+    rows = json.loads((db.ROOT / "data/test_cases.json").read_text(encoding="utf-8"))
+    return [c for c in rows if c["on_site"]]
+
+
 @app.get("/api/state")
 def state():
     if not busy.locked() and not db.query("SELECT 1 FROM visits WHERE visit_date = %s LIMIT 1", (db.tomorrow(),)):
@@ -104,7 +110,8 @@ def state():
                                WHERE v.status = 'booked' AND NOT c.do_not_call ORDER BY v.id"""),
         "schedule": db.query((db.ROOT / "sql/tomorrow_schedule.sql").read_text(encoding="utf-8")),
         "humans": list(db.mongo.calls.find({"needs_human": True}, {"_id": 0, "customer": 1, "human_reason": 1})),
-        "last_call": db.mongo.calls.find_one({}, {"_id": 0, "customer": 1, "status": 1, "extracted": 1},
+        "last_call": db.mongo.calls.find_one({}, {"_id": 0, "customer": 1, "status": 1, "needs_human": 1, "human_reason": 1,
+                                                 "extracted": 1},
                                              sort=[("_id", -1)]),
     }
 
