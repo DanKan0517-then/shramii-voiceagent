@@ -93,12 +93,6 @@ def health():
     return {"ok": True}
 
 
-@app.get("/api/cases")
-def cases():
-    rows = json.loads((db.ROOT / "data/test_cases.json").read_text(encoding="utf-8"))
-    return [c for c in rows if c["on_site"]]
-
-
 @app.get("/api/state")
 def state():
     if not busy.locked() and not db.query("SELECT 1 FROM visits WHERE visit_date = %s LIMIT 1", (db.tomorrow(),)):

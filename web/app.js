@@ -112,9 +112,8 @@ function addLine(line) {
   li.append(el("b", { agent: "DK", customer: "You", system: "Note" }[line.speaker]), el("span", line.text || "(silence)"));
   $("log").append(li); $("log").scrollTop = $("log").scrollHeight;
 }
-// With a script (a test case), the replies are sent for the customer. null means silence.
-async function call(visit = $("who").value, script = []) {
-  script = [...script];
+async function call() {
+  const visit = $("who").value;
   live = true; hindi = false; started = Date.now(); $("log").replaceChildren();
   $("call").textContent = "Hang up"; $("call").classList.add("live"); setBusy(true);
   $("status").textContent = "Ringing"; $("caption").textContent = ""; $("caption").className = "";
@@ -132,7 +131,7 @@ async function call(visit = $("who").value, script = []) {
     if (c.done) { done = shown >= c.lines.length; }
     else if (live && c.waiting && !myTurn && shown >= c.lines.length) {
       const now = await api("/api/call");                    // still our turn after all that talking?
-      if (live && now.waiting && now.lines.length === shown) { setTurn(true); $("status").textContent = "Your turn"; if (script.length) { await wait(700); await send(script.shift()); } else listen(); }
+      if (live && now.waiting && now.lines.length === shown) { setTurn(true); $("status").textContent = "Your turn"; listen(); }
     } else if (!c.waiting && myTurn) { setTurn(false); stopListening(); }
     await wait(300);
   }
@@ -152,7 +151,6 @@ setInterval(() => { if (live) { const s = Math.floor((Date.now() - started) / 10
 const before = {};
 function setBusy(on) {
   $("day").disabled = $("reset").disabled = $("who").disabled = on;
-  document.querySelectorAll("#cases button").forEach(b => b.disabled = on);
   $("call").disabled = !live && (on || !$("who").options.length);
 }
 async function refresh() {
@@ -180,28 +178,6 @@ async function refresh() {
   return s;
 }
 
-// ---------- test cases ----------
-async function playCase(c, result) {
-  result.className = "result";
-  result.textContent = "Playing";
-  try {
-    await api("/api/reset", {}); await refresh(); $("who").value = c.visit;
-    await call(c.visit, c.replies);
-    const s = await api("/api/state"), last = s.last_call, name = last && last.customer;
-    const slot = (s.schedule.find(v => v.customer === name) || {}).slot;
-    const ok = last && last.status === c.status && slot === c.slot && (last.human_reason || "").includes(c.human || "") && last.needs_human === !!c.human;
-    result.textContent = ok ? "Passed" : "Different result"; result.classList.add(ok ? "ok" : "bad");
-  } catch (e) { result.textContent = ""; throw e; }
-}
-async function loadCases() {
-  $("cases").replaceChildren(...(await api("/api/cases")).map(c => {
-    const li = el("li"), b = el("button"), result = el("span", "", "result");
-    b.append(el("b", c.title.replace(/^\d+[ab]?\. /, "")), el("span", c.expect));
-    b.onclick = () => act(() => playCase(c, result));
-    li.append(b, result); return li;
-  }));
-}
-
 // ---------- buttons ----------
 KEYS.split("").forEach(key => {
   const b = el("button"); b.type = "button"; b.append(el("b", key));
@@ -209,7 +185,7 @@ KEYS.split("").forEach(key => {
   b.onclick = () => { keyTone(key); act(() => send(key)); };
   $("keys").append(b);
 });
-$("call").onclick = () => act(live ? hangUp : () => call());
+$("call").onclick = () => act(live ? hangUp : call);
 $("mic").onclick = () => ear ? stopListening() : listen();
 $("silent").onclick = () => act(() => send(null));
 $("text").onfocus = stopListening;
@@ -222,4 +198,4 @@ $("day").onclick = () => act(async () => {
   target = 0; $("status").textContent = "Line is free"; $("caption").textContent = "Everyone has been called. Press Reset data to start again."; $("caption").className = "";
 });
 if (micBlocked) $("mic").textContent = "Talking needs Chrome or Edge";
-setTurn(false); act(async () => { await loadCases(); await refresh(); });
+setTurn(false); act(refresh);

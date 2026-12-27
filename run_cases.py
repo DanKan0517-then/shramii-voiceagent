@@ -13,7 +13,7 @@ from agent.phone import ScriptedPhone
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-# Shared with the web page. "human" is text expected in the human reason, or null when no human is needed.
+# "human" is text expected in the human reason, or null when no human is needed.
 CASES = json.loads((db.ROOT / "data/test_cases.json").read_text(encoding="utf-8"))
 
 
