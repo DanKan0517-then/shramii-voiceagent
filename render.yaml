@@ -12,5 +12,7 @@ services:
         sync: false
       - key: LANGSMITH_TRACING
         value: "false"
+      - key: LANGSMITH_ENDPOINT
+        value: https://aws.api.smith.langchain.com
       - key: LANGSMITH_PROJECT
         value: shramii-voice-agent

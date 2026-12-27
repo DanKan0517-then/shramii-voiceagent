@@ -10,5 +10,4 @@ if [ "$RUN_CASES" = "1" ]; then  # run the test cases once with the server's Gro
   python3 run_cases.py || true
   gzip -c results/test_cases.md | base64 -w 1500 | awk '{print "REPORT " NR " " $0}'
 fi
-python3 check_langsmith.py || true
 exec python3 -m uvicorn server:app --host 0.0.0.0 --port "${PORT:-8000}"
