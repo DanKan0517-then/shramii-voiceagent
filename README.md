@@ -96,7 +96,7 @@ A saved document is in `results/sample_mongo_document.json`.
 
 ## LangSmith traces
 
-- Successful: _add link_
+- Successful: [web_call_visit_1](https://aws.smith.langchain.com/public/9d064d32-f406-4dd2-b57e-bb53c83446e2/r/01a2b80c-b8c7-7057-aa13-2487aafa1a3a). The customer confirms, asks the visit charge (RAG), then gives the details in Hinglish.
 - Failed: _add link_
 
 ## Files
