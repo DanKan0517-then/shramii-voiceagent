@@ -97,7 +97,7 @@ A saved document is in `results/sample_mongo_document.json`.
 ## LangSmith traces
 
 - Successful: [web_call_visit_1](https://aws.smith.langchain.com/public/9d064d32-f406-4dd2-b57e-bb53c83446e2/r/01a2b80c-b8c7-7057-aa13-2487aafa1a3a). The customer confirms, asks the visit charge (RAG), then gives the details in Hinglish.
-- Failed: _add link_
+- Failed: [web_call_visit_2](https://aws.smith.langchain.com/public/6ce9c950-2817-4504-9fff-43b8cff4a5a0/r/01a2b80f-4229-7539-b5eb-60033b8b6bec). Made on purpose with a wrong model name and the keyword backup off. Groq returns 404 and `detail_agent` fails. Normally the backup takes over and the call goes on.
 
 ## Files
 
